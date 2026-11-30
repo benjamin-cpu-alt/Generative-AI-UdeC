@@ -63,6 +63,10 @@ es el que corresponde al tema y que las tres respuestas de mascotas siguen la de
 prompt. El resultado se anota en `revision_manual_respondida.csv` (columnas `correcto` y
 `comentario`).
 
+**Resultado (30-nov):** el equipo revisó 29 ejemplos sintéticos de la muestra (las primeras 29
+filas, en el orden aleatorio de la hoja): **29/29 correctos**, sin comentarios. Las filas sin
+marcar no se revisaron.
+
 ## Separación de la evaluación
 
 - Los avisos sintéticos salen de bancos de frases propios. El script lee los avisos de

@@ -168,7 +168,7 @@ Detalle completo en [`data/ft_lector/README.md`](../data/ft_lector/README.md). R
 | Fuente B (63) | Salidas del propio phi4-mini base sobre avisos de `train` (trazas de `results/agents_v1_train20/`), aceptadas solo si coinciden con el `truth` en los 7 campos sin ayuda de las herramientas (63 de 140) |
 | Modelo más grande | Ninguno generó ni etiquetó datos |
 | Comprobación automática | Cada ejemplo pasa por `anclar` y `dudas`: 6.872 campos se leen directo, 709 quedan marcados para el Verificador, y los 13 ejemplos que la herramienta leía mal en silencio se descartaron |
-| Revisión a mano | Muestra aleatoria de 60 (45 + 15) en `revision_manual.csv`; resultado en `revision_manual_respondida.csv` |
+| Revisión a mano | Muestra aleatoria de 60 (45 + 15) en `revision_manual.csv`; resultado en `revision_manual_respondida.csv`: 29 sintéticos revisados, 29/29 correctos |
 | Formato de relectura | 113 ejemplos con el mensaje que el Lector recibe cuando el Verificador le devuelve campos |
 
 **Separación de la evaluación.** Los bancos de frases se escribieron para la E4 a partir de los
