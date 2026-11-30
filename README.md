@@ -47,7 +47,7 @@ datos, entrenamiento, resultados, caso de fallo) está en
 
 - **Pesos publicados:** <https://huggingface.co/USUARIO_HF/phi4-mini-lector-lora> (adaptador GGUF
   para Ollama y el mismo adaptador en formato MLX). `ft/lector/SHA256SUMS` fija los archivos con
-  los que se obtuvieron los resultados.
+  los que se obtuvieron los resultados. Cómo publicarlos: [`docs/publicar_hf.md`](docs/publicar_hf.md).
 - **Datos:** [`data/ft_lector/`](data/ft_lector/README.md), 1.146 pares entrada → salida,
   regenerables con `scripts/ft/build_lector_data.py`.
 - **Entrenamiento:** [`scripts/ft/`](scripts/ft) (`lector_lora.yaml`, `train_lector.py`);
