@@ -1,7 +1,7 @@
-﻿% Entregable 4 â€” documento tÃ©cnico de UNA pÃ¡gina (vertical). Compilar en Overleaf (pdflatex).
-% Todas las cifras salen de results/ vÃ­a `bash scripts/run_e4.sh tablas` y de ft/lector/ (ver docs/e4_finetuning.md).
-% En rojo (\pend{}): lo que el equipo debe completar antes de entregar (video, Hugging Face, revisiÃ³n a mano).
-% Si no cabe en una pÃ¡gina: bajar `height` del grÃ¡fico de pÃ©rdida o quitar la Ãºltima frase de la secciÃ³n 6.
+% Entregable 4 — documento técnico de UNA página (vertical). Compilar en Overleaf (pdflatex).
+% Todas las cifras salen de results/ vía `bash scripts/run_e4.sh tablas` y de ft/lector/ (ver docs/e4_finetuning.md).
+% Lo único pendiente (en rojo): el link del video en \video, línea 36: \newcommand{\video}{\url{https://...}}
+% Si no cabe en una página: bajar `height` del gráfico de pérdida o quitar la última frase de la sección 6.
 % En \texttt, un guion doble se escribe -{}- (si no, sale como raya).
 \documentclass[9pt,a4paper]{extarticle}
 \usepackage[T1]{fontenc}
@@ -34,17 +34,16 @@
 
 \newcommand{\repo}{\url{https://github.com/benjamin-cpu-alt/Generative-AI-UdeC}}
 \newcommand{\video}{\textcolor{red}{\textbf{[LINK DEL VIDEO]}}}
-% Reemplazar pruebagenai por la cuenta donde se publicÃ³ el adaptador (scripts/ft/subir_hf.py).
 \newcommand{\hf}{\url{https://huggingface.co/pruebagenai/phi4-mini-lector-lora}}
 \newcommand{\pend}[1]{\textcolor{red}{#1}}
 \newcommand{\cod}[1]{\texttt{#1}}
 \newcommand{\warn}{\textcolor{orange!80!black}{\textbf{(!)}}}
-\newcommand{\alto}{\textcolor{red!70!black}{\rule{0.9ex}{0.9ex}}}% condiciÃ³n de parada
+\newcommand{\alto}{\textcolor{red!70!black}{\rule{0.9ex}{0.9ex}}}% condición de parada
 
 \begin{document}
 \begin{center}
 {\large\bfseries Entregable 4: Fine-tuning del agente Lector (LoRA sobre Phi-4-mini)}\\[1pt]
-\textbf{Equipo:} BenjamÃ­n GrandÃ³n V., Carla Maureira V. â€” Universidad de ConcepciÃ³n, Generative AI (580694)\\
+\textbf{Equipo:} Benjamín Grandón V., Carla Maureira V. — Universidad de Concepción, Generative AI (580694)\\
 \textbf{Repositorio:} \repo \quad \textbf{Video:} \video\\
 \textbf{Pesos (adaptador):} \hf
 \end{center}
@@ -63,12 +62,12 @@
   loop/.style={-{Stealth[length=1.8mm]}, thick, dashed, red!60!black},
   lab/.style={font=\tiny, align=center, fill=white, inner sep=1pt}]
 \node[io] (in) {Aviso (texto crudo), uno a la vez};
-\node[ft, right=of in] (lec) {\textbf{A1 Â· Lector \,$\star$ LoRA}\\phi4-mini \textbf{+ adaptador}: copia el fragmento literal de cada tema};
+\node[ft, right=of in] (lec) {\textbf{A1 · Lector \,$\star$ LoRA}\\phi4-mini \textbf{+ adaptador}: copia el fragmento literal de cada tema};
 \node[tool, right=of lec] (anc) {\cod{anclar}\\fragmentos $\to$ datos; marca \textbf{dudas} (\warn{})};
-\node[ag, right=of anc] (ver) {\textbf{A2 Â· Verificador} (base)\\por campo \warn{}: confirmar Â· corregir Â· releer Â· no\_verificable};
-\node[tool, below=9mm of ver] (com) {\cod{comprobar}\\Â¿la evidencia estÃ¡ en el aviso y da ese valor?};
+\node[ag, right=of anc] (ver) {\textbf{A2 · Verificador} (base)\\por campo \warn{}: confirmar · corregir · releer · no\_verificable};
+\node[tool, below=9mm of ver] (com) {\cod{comprobar}\\¿la evidencia está en el aviso y da ese valor?};
 \node[tool, below=9mm of anc] (eva) {\cod{evaluar}\\5 restricciones por aviso};
-\node[ag, below=9mm of lec] (dec) {\textbf{A3 Â· Decisor} (base)\\por caso: cerrar o consultar un dato};
+\node[ag, below=9mm of lec] (dec) {\textbf{A3 · Decisor} (base)\\por caso: cerrar o consultar un dato};
 \node[tool, left=of dec] (ord) {\cod{ordenar}\\JSON E1 (preferida, ROI)};
 \node[stop, below=5mm of ord] (out) {\alto{} \textbf{FIN}: JSON estricto};
 \node[io, below=3mm of in] (perfil) {Perfil del comprador};
@@ -81,7 +80,7 @@
 \draw[loop] (ver.north) to[out=150,in=30] node[lab, above]{\textbf{relectura}: campos + motivo ($\le$2 vueltas; luego \alto{} dato null)} (lec.north);
 \draw[arr] (com.west) -- node[lab, above]{\alto{} hechos\\finales} (eva.east);
 \draw[arr] (anc.south) -- node[lab, right]{\alto{} sin \warn{}:\\hechos} (eva.north);
-\draw[arr] (eva) -- node[lab, above]{estado por\\restricciÃ³n} (dec);
+\draw[arr] (eva) -- node[lab, above]{estado por\\restricción} (dec);
 \draw[loop] (dec.south) to[out=-30,in=-120] node[lab, below]{\textbf{consulta}(id, campo) si no\_verificable o sin\_confirmar ($\le$1 ronda; luego \alto{} cierre forzado)} (ver.south west);
 \draw[arr] (dec) -- node[lab, above]{cerrar} node[lab, below]{\alto{}} (ord);
 \draw[arr] (ord) -- node[lab, right=1pt]{JSON E1} (out);
@@ -89,17 +88,17 @@
 \end{tikzpicture}
 \end{center}
 \vspace{-7pt}
-{\scriptsize \textbf{Naranja ($\star$): el agente ajustado}; azul: agentes con el phi4-mini base; verde: herramientas Python, sin modelo; rojo discontinuo: los tres bucles y su mÃ¡ximo; \alto{}: parada.}
+{\scriptsize \textbf{Naranja ($\star$): el agente ajustado}; azul: agentes con el phi4-mini base; verde: herramientas Python, sin modelo; rojo discontinuo: los tres bucles y su máximo; \alto{}: parada.}
 
 \begin{multicols}{2}
-\section{Continuidad y elecciÃ³n del agente}
-Misma tarea, juez y entradas que E1--E3. \textbf{Â¿QuÃ© agente?} Re-ejecutamos el orquestador con las salidas grabadas en las trazas de la E3 sobre \cod{hard\_test} (\cod{scripts/atribucion\_e3.py}): de 218 errores de primera lectura, \textbf{162 nacen en el Lector} (117 son dormitorios en \cod{null} ante Â«3DÂ», Â«2 hab.Â») y 56 en la herramienta \cod{anclar}. \textbf{Â¿Por quÃ© pesos y no mÃ¡s prompt?} El prompt ya pide copiar ese fragmento: no falta una regla, el modelo no reconoce esas formas; y en la E2 iterar el prompt empeorÃ³ (21 $\to$ 13 $\to$ 8 $\to$ 8/30 en dev). El \textbf{control} lo mide: Lector base + 8 ejemplos few-shot de los mismos datos.
+\section{Continuidad y elección del agente}
+Misma tarea, juez y entradas que E1--E3. \textbf{¿Qué agente?} Re-ejecutamos el orquestador con las salidas grabadas en las trazas de la E3 sobre \cod{hard\_test} (\cod{scripts/atribucion\_e3.py}): de 218 errores de primera lectura, \textbf{162 nacen en el Lector} (117 son dormitorios en \cod{null} ante «3D», «2 hab.») y 56 en la herramienta \cod{anclar}. \textbf{¿Por qué pesos y no más prompt?} El prompt ya pide copiar ese fragmento: no falta una regla, el modelo no reconoce esas formas; y en la E2 iterar el prompt empeoró (21 $\to$ 13 $\to$ 8 $\to$ 8/30 en dev). El \textbf{control} lo mide: Lector base + 8 ejemplos few-shot de los mismos datos.
 
-\section{CÃ³mo corren los bucles (comentario de la E3)}
-\textbf{Agente} = llamada al modelo con su prompt; devuelve una \emph{acciÃ³n} de un \cod{enum} que decide a quiÃ©n va el trabajo. \textbf{Herramienta} = funciÃ³n Python: calcula o valida y devuelve su resultado; nunca elige el paso siguiente. El \textbf{orquestador} es un \cod{while} de Python, no un agente: lee la acciÃ³n, entrega el mensaje y cuenta vueltas. \textbf{Relectura}: el Verificador responde \cod{releer} y el Lector relee esos campos ($\le$2). \textbf{Reintento}: \cod{comprobar} rechaza con un motivo y el Verificador decide otra vez ($\le$1). \textbf{Consulta}: el Decisor responde \cod{consultar(id, campo)} y el Verificador revisa ese dato ($\le$1). \textbf{Parada}: \cod{cerrar}, o presupuesto agotado. \cod{agents.show -{}-roles} lo marca en cada traza y en el video.
+\section{Cómo corren los bucles (comentario de la E3)}
+\textbf{Agente} = llamada al modelo con su prompt; devuelve una \emph{acción} de un \cod{enum} que decide a quién va el trabajo. \textbf{Herramienta} = función Python: calcula o valida y devuelve su resultado; nunca elige el paso siguiente. El \textbf{orquestador} es un \cod{while} de Python, no un agente: lee la acción, entrega el mensaje y cuenta vueltas. \textbf{Relectura}: el Verificador responde \cod{releer} y el Lector relee esos campos ($\le$2). \textbf{Reintento}: \cod{comprobar} rechaza con un motivo y el Verificador decide otra vez ($\le$1). \textbf{Consulta}: el Decisor responde \cod{consultar(id, campo)} y el Verificador revisa ese dato ($\le$1). \textbf{Parada}: \cod{cerrar}, o presupuesto agotado. \cod{agents.show -{}-roles} lo marca en cada traza y en el video.
 
 \section{Datos de entrenamiento}
-\textbf{1.146 pares} entrada$\to$salida del rol del Lector (1.038 entrenamiento, 108 validaciÃ³n). \textbf{1.083 sintÃ©ticos} (\cod{scripts/ft/build\_lector\_data.py}): frases propias en 6 estilos con el fragmento a copiar marcado, asÃ­ que la salida es correcta \emph{por construcciÃ³n}. \textbf{63 autoetiquetados}: salidas del phi4-mini base sobre \cod{train} que coinciden con el \cod{truth}. NingÃºn modelo mÃ¡s grande generÃ³ ni etiquetÃ³. \textbf{RevisiÃ³n a mano}: 29 sintÃ©ticos al azar, 29/29 correctos. \textbf{SeparaciÃ³n}: se descarta todo ejemplo con 8 palabras seguidas en comÃºn con un set de evaluaciÃ³n (4, todos de \cod{hard\_dev}); un test lo repite.
+\textbf{1.146 pares} entrada$\to$salida del rol del Lector (1.038 entrenamiento, 108 validación). \textbf{1.083 sintéticos} (\cod{scripts/ft/build\_lector\_data.py}): frases propias en 6 estilos con el fragmento a copiar marcado, así que la salida es correcta \emph{por construcción}. \textbf{63 autoetiquetados}: salidas del phi4-mini base sobre \cod{train} que coinciden con el \cod{truth}. Ningún modelo más grande generó ni etiquetó. \textbf{Revisión a mano}: 29 sintéticos al azar, 29/29 correctos. \textbf{Separación}: se descarta todo ejemplo con 8 palabras seguidas en común con un set de evaluación (4, todos de \cod{hard\_dev}); un test lo repite.
 
 \section{Entrenamiento}
 {\scriptsize
@@ -107,14 +106,14 @@ Misma tarea, juez y entradas que E1--E3. \textbf{Â¿QuÃ© agente?} Re-ejecutam
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}ll@{}}
 \toprule
-MÃ©todo & LoRA, \cod{mlx-lm} 0.29.1\\
-MÃ³dulos & atenciÃ³n + MLP, 16 capas\\
+Método & LoRA, \cod{mlx-lm} 0.29.1\\
+Módulos & atención + MLP, 16 capas\\
 Rango / $\alpha$ / drop. & 16 / 32 / 0,05\\
-ParÃ¡metros & 11,5 M (0,30\,\%)\\
+Parámetros & 11,5 M (0,30\,\%)\\
 Optimizador & AdamW, wd 0,01\\
 Tasa & 1,5e-4, warmup + coseno\\
 Lote efectivo & 4 (1 $\times$ acum. 4)\\
-Ejemplos vistos & 1.300 (1,25 Ã©pocas)\\
+Ejemplos vistos & 1.300 (1,25 épocas)\\
 Hardware & MacBook Air M4, 16 GB\\
 Tiempo / mem. & \textbf{202 min} / 6,7 GB\\
 \bottomrule
@@ -123,17 +122,17 @@ Tiempo / mem. & \textbf{202 min} / 6,7 GB\\
 \begin{minipage}[c]{0.50\columnwidth}
 \begin{tikzpicture}
 \begin{axis}[width=\linewidth, height=3.2cm, ymode=log, xmin=0, xmax=1300, ymin=0.0015, ymax=1,
-  xlabel={ejemplos vistos (pÃ©rdida en escala log)}, tick label style={font=\tiny}, label style={font=\tiny},
+  xlabel={ejemplos vistos (pérdida en escala log)}, tick label style={font=\tiny}, label style={font=\tiny},
   xlabel style={yshift=4pt}, grid=major, grid style={gray!20},
   legend style={font=\tiny, draw=none, fill=none, at={(0.98,0.97)}, anchor=north east}, legend cell align=left]
 \addplot[blue!55, thin] coordinates {(20,0.473)(40,0.233)(60,0.112)(80,0.076)(100,0.087)(120,0.056)(140,0.083)(160,0.062)(180,0.046)(200,0.073)(220,0.05)(240,0.034)(260,0.071)(280,0.064)(300,0.02)(320,0.03)(340,0.043)(360,0.016)(380,0.012)(400,0.018)(420,0.023)(440,0.032)(460,0.008)(480,0.035)(500,0.029)(520,0.012)(540,0.02)(560,0.014)(580,0.019)(600,0.011)(620,0.019)(640,0.008)(660,0.031)(680,0.03)(700,0.018)(720,0.04)(740,0.018)(760,0.011)(780,0.011)(800,0.01)(820,0.016)(840,0.005)(860,0.007)(880,0.005)(900,0.013)(920,0.016)(940,0.018)(960,0.016)(980,0.004)(1000,0.01)(1020,0.004)(1040,0.01)(1060,0.006)(1080,0.003)(1100,0.004)(1120,0.005)(1140,0.006)(1160,0.003)(1180,0.003)(1200,0.005)(1220,0.002)(1240,0.004)(1260,0.003)(1280,0.002)(1300,0.004)};
 \addplot[red!75!black, thick, mark=*, mark size=1.1pt] coordinates {(1,0.69)(260,0.028)(520,0.017)(780,0.01)(1040,0.007)(1300,0.006)};
-\legend{entrenamiento, validaciÃ³n (108)}
+\legend{entrenamiento, validación (108)}
 \end{axis}
 \end{tikzpicture}
 \end{minipage}}
 
-PÃ©rdida solo sobre la respuesta; se usa el Ãºltimo checkpoint. El adaptador (GGUF, 23 MB) se monta en Ollama sobre el mismo \cod{phi4-mini:latest} de la E3.
+Pérdida solo sobre la respuesta; se usa el último checkpoint. El adaptador (GGUF, 23 MB) se monta en Ollama sobre el mismo \cod{phi4-mini:latest} de la E3.
 
 \section{Resultados (mismas entradas, mismo juez)}
 {\scriptsize
@@ -142,11 +141,11 @@ PÃ©rdida solo sobre la respuesta; se usa el Ãºltimo checkpoint. El adaptador
 \cod{hard\_test} (30 casos, 240 avisos) & E1 & full & aviso & aprob. ind. & rech. falso\\
 \midrule
 Rechazar todo (piso) & 30 & 0 & 127 & 0/127 & 113/113\\
-E1 Â· baseline & 1 & 0 & 118 & 38/127 & 84/113\\
-E2 Â· extractor + herramientas & 11 & 1 & 193 & 0/127 & 47/113\\
-E3 Â· agentes (Lector base) & \textbf{23} & 5 & 214 & \textbf{6/127} & 20/113\\
-\textbf{E4 Â· Lector con LoRA} & 22 & \textbf{16} & \textbf{225} & 8/127 & \textbf{7/113}\\
-Control Â· base + 8 few-shot & \textbf{23} & 11 & 221 & 7/127 & 12/113\\
+E1 · baseline & 1 & 0 & 118 & 38/127 & 84/113\\
+E2 · extractor + herramientas & 11 & 1 & 193 & 0/127 & 47/113\\
+E3 · agentes (Lector base) & \textbf{23} & 5 & 214 & \textbf{6/127} & 20/113\\
+\textbf{E4 · Lector con LoRA} & 22 & \textbf{16} & \textbf{225} & 8/127 & \textbf{7/113}\\
+Control · base + 8 few-shot & \textbf{23} & 11 & 221 & 7/127 & 12/113\\
 \bottomrule
 \end{tabularx}
 
@@ -163,20 +162,20 @@ Tokens de entrada / minutos & 577k / 66 & \textbf{368k / 43} & 731k / --\\
 
 \begin{tabularx}{\columnwidth}{@{}Xcccc@{}}
 \toprule
-RegresiÃ³n: full Â· aprob. ind. & E2 & E3 & \textbf{E4} & Control\\
+Regresión: full · aprob. ind. & E2 & E3 & \textbf{E4} & Control\\
 \midrule
-\cod{real\_e3} (20 casos, avisos reales) & 18 Â· 0 & \textbf{20 Â· 0} & 19 Â· 1 & 19 Â· 1\\
-\cod{ood} (12 casos) & 7 Â· 0 & 10 Â· 0 & \textbf{11 Â· 0} & 10 Â· 0\\
-\cod{test} (51 casos) & 47 Â· 0 & 50 Â· 0 & \textbf{51 Â· 0} & \textbf{51 Â· 0}\\
+\cod{real\_e3} (20 casos, avisos reales) & 18 · 0 & \textbf{20 · 0} & 19 · 1 & 19 · 1\\
+\cod{ood} (12 casos) & 7 · 0 & 10 · 0 & \textbf{11 · 0} & 10 · 0\\
+\cod{test} (51 casos) & 47 · 0 & 50 · 0 & \textbf{51 · 0} & \textbf{51 · 0}\\
 \bottomrule
 \end{tabularx}}
 
-\textbf{Lectura.} Los errores del Lector bajan de 162 a 22 y las respuestas exactas suben de 5 a 16/30 (11 casos a favor, 0 en contra; McNemar $p{=}0{,}001$). \textbf{Lo que los pesos consiguen y el prompt no} es mÃ¡s chico: el control ya baja esos errores a 26; E4 le gana por 5 casos exactos (5 a 0, $p{=}0{,}06$) y 5 rechazos falsos, con la mitad de tokens: consistente, pero no concluyente con 30 casos. Costo: 2 aprobaciones indebidas nuevas en \cod{hard\_test} y 1 en los avisos reales; \cod{test} y \cod{ood} no empeoran.
+\textbf{Lectura.} Los errores del Lector bajan de 162 a 22 y las respuestas exactas suben de 5 a 16/30 (11 casos a favor, 0 en contra; McNemar $p{=}0{,}001$). \textbf{Lo que los pesos consiguen y el prompt no} es más chico: el control ya baja esos errores a 26; E4 le gana por 5 casos exactos (5 a 0, $p{=}0{,}06$) y 5 rechazos falsos, con la mitad de tokens: consistente, pero no concluyente con 30 casos. Costo: 2 aprobaciones indebidas nuevas en \cod{hard\_test} y 1 en los avisos reales; \cod{test} y \cod{ood} no empeoran.
 
 \section{Caso de fallo}
-\cod{HT-0906} (\cod{results/agents\_ft\_hard\_test/ht\_09}): Â«Macul, 2D. [\dots] Estacionamiento: no; hay estacionamiento en calle.Â»; el comprador exige estacionamiento. Con el Lector base pasaba por el Verificador y se rechazaba bien. El Lector ajustado \textbf{sÃ­ copia Â«2DÂ»}, pero corta en Â«Estacionamiento: noÂ»; \cod{anclar} lo lee como \emph{propio} sin marcar duda, el aviso \textbf{se salta al Verificador} y se \textbf{aprueba indebidamente}. \textbf{Aviso real} \cod{REAL-38}: el Lector ajustado lee mejor la comuna, el Verificador base recibe otro mensaje, inventa Â«propioÂ» citando Â«estaciÃ³n de metroÂ» y \cod{comprobar} lo acepta. Ajustar un agente cambia lo que ven los demÃ¡s; no corregimos nada tras ver los sets de evaluaciÃ³n.
+\cod{HT-0906} (\cod{results/agents\_ft\_hard\_test/ht\_09}): «Macul, 2D. [\dots] Estacionamiento: no; hay estacionamiento en calle.»; el comprador exige estacionamiento. Con el Lector base pasaba por el Verificador y se rechazaba bien. El Lector ajustado \textbf{sí copia «2D»}, pero corta en «Estacionamiento: no»; \cod{anclar} lo lee como \emph{propio} sin marcar duda, el aviso \textbf{se salta al Verificador} y se \textbf{aprueba indebidamente}. \textbf{Aviso real} \cod{REAL-38}: el Lector ajustado lee mejor la comuna, el Verificador base recibe otro mensaje, inventa «propio» citando «estación de metro» y \cod{comprobar} lo acepta. Ajustar un agente cambia lo que ven los demás; no corregimos nada tras ver los sets de evaluación.
 
 \section{Reproducibilidad}
-README, secciÃ³n E4: \cod{bash docs/demo\_video\_e4.sh} reproduce el video y \cod{bash scripts/run\_e4.sh tablas} regenera las tablas sin modelo. \cod{SHA256SUMS} fija los pesos evaluados.
+README, sección E4: \cod{bash docs/demo\_video\_e4.sh} reproduce el video y \cod{bash scripts/run\_e4.sh tablas} regenera las tablas sin modelo. \cod{SHA256SUMS} fija los pesos evaluados; el GGUF publicado en Hugging Face tiene el mismo sha256.
 \end{multicols}
 \end{document}
