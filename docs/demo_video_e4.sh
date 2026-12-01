@@ -29,10 +29,6 @@ tabla() { python3 -m matcher.metrics --cases data/cases/hard_test --runs "$@" | 
 
 # --- preparación (antes de empezar a grabar) ---
 if [ "$GRABADO" = 0 ]; then
-  if pmset -g batt 2>/dev/null | grep -q "Battery Power"; then
-    echo "El Mac está a batería: las escenas en vivo tardan el triple. Enchúfalo (o usa --grabado)." >&2
-    exit 1
-  fi
   ollama list 2>/dev/null | grep -q "^$FT" || {
     echo "Falta el modelo $FT: sigue el paso 2 de la sección E4 del README (ollama create)." >&2; exit 1; }
   echo "Cargando $BASE y $FT en memoria…"
